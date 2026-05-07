@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FITO Diabetic — CRM</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <div id="app">
+    <!-- LOGIN PAGE -->
+    <div id="login-page" class="page active">
+      <div class="login-bg">
+        <div class="login-card">
+          <div class="logo-block">
+            <div class="logo-icon">F</div>
+            <div>
+              <div class="logo-title">FITO Diabetic</div>
+              <div class="logo-sub">Boshqaruv tizimi</div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Foydalanuvchi nomi</label>
+            <input type="text" id="login-username" placeholder="username" autocomplete="username"/>
+          </div>
+          <div class="form-group">
+            <label>Parol</label>
+            <input type="password" id="login-password" placeholder="••••••••" autocomplete="current-password"/>
+          </div>
+          <div id="login-error" class="error-msg"></div>
+          <button class="btn-primary" onclick="doLogin()">Kirish</button>
+          <div class="login-hint">Demo: admin/admin123 · operator/op123 · rop/rop123 · dispatcher/dis123</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN APP -->
+    <div id="main-page" class="page">
+      <!-- Sidebar -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-logo">
+          <div class="logo-icon sm">F</div>
+          <span>FITO CRM</span>
+        </div>
+        <nav class="sidebar-nav" id="sidebar-nav"></nav>
+        <div class="sidebar-footer">
+          <div class="user-info" id="user-info-sidebar"></div>
+          <button class="btn-logout" onclick="doLogout()">Chiqish</button>
+        </div>
+      </aside>
+
+      <!-- Content -->
+      <main class="main-content">
+        <header class="top-bar">
+          <div class="top-bar-title" id="page-title">Panel</div>
+          <div class="top-bar-right">
+            <div class="clock" id="clock"></div>
+            <div class="role-badge" id="role-badge"></div>
+          </div>
+        </header>
+        <div class="content-area" id="content-area"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL -->
+  <div id="modal-overlay" class="modal-overlay" onclick="closeModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <span id="modal-title">Modal</span>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
